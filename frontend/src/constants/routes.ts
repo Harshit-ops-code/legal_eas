@@ -1,0 +1,17 @@
+export const ROUTES = {
+  HOME: '/',
+  LOGIN: '/login',
+  SIGNUP: '/signup',
+  ONBOARDING: '/onboarding',
+  DASHBOARD: '/dashboard',
+  CHAT: '/chat',
+  CONTRACTS: '/contracts',
+  CONTRACT_RESULT: '/contracts/:id',
+  DOCUMENTS: '/documents',
+  VAULT: '/vault',
+  BENEFITS: '/benefits',
+  LAWYERS: '/lawyers',
+  LAWYER_PROFILE: '/lawyers/:id',
+  HEALTH: '/health',
+  SETTINGS: '/settings',
+} as const;
