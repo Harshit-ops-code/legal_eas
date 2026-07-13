@@ -25,21 +25,26 @@ class MockAuthUser:
         self.user_metadata = {"name": name}
 
 
+class MockSession:
+    def __init__(self, access_token: str):
+        self.access_token = access_token
+
+
 class MockAuthResponse:
-    def __init__(self, user: MockAuthUser):
+    def __init__(self, user: MockAuthUser, access_token: str):
         self.user = user
-        self.session = Any
+        self.session = MockSession(access_token)
 
 
 class MockAuth:
     def sign_in_with_password(self, credentials: dict) -> MockAuthResponse:
         user = MockAuthUser("mock-user-id", credentials["email"], "Mock User")
-        return MockAuthResponse(user)
+        return MockAuthResponse(user, "mock-access-token")
 
     def sign_up(self, credentials: dict) -> MockAuthResponse:
         name = credentials.get("options", {}).get("data", {}).get("name", "Mock User")
         user = MockAuthUser("mock-user-id", credentials["email"], name)
-        return MockAuthResponse(user)
+        return MockAuthResponse(user, "mock-access-token")
 
 
 class MockQueryBuilder:
@@ -73,7 +78,7 @@ def get_supabase_client() -> Client | MockSupabaseClient:
         return _client
 
     url = os.getenv("SUPABASE_URL")
-    key = os.getenv("SUPABASE_KEY")
+    key = os.getenv("SUPABASE_SERVICE_KEY") or os.getenv("SUPABASE_KEY")
 
     if not url or not key or "your-anon-key" in key:
         print("⚠️ Supabase keys missing/placeholders. Initializing local Mock Database client.")

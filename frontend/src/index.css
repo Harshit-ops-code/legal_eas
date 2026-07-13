@@ -1,15 +1,33 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
   html {
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Inter', 'DM Sans', sans-serif;
     -webkit-font-smoothing: antialiased;
-    background-color: #030014;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #000000;
     color: #ffffff;
+  }
+  body {
+    background-color: transparent !important;
+  }
+  #root {
+    position: relative;
+    z-index: 1;
   }
   * {
     box-sizing: border-box;

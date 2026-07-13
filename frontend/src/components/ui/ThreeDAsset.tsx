@@ -91,7 +91,6 @@ const ThreeDAsset: React.FC = () => {
     const particleCount = 280;
     const particlesGeometry = new THREE.BufferGeometry();
     const positions = new Float32Array(particleCount * 3);
-    const opacities = new Float32Array(particleCount);
 
     for (let i = 0; i < particleCount * 3; i += 3) {
       // Scatter dust in a wide volume around the camera path

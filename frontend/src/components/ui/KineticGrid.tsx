@@ -34,7 +34,6 @@ const KineticGrid: React.FC = () => {
 
     const nodes: Node[] = [];
     const eggplantColor = '94, 36, 78'; // Base Eggplant
-    const crimsonColor = '170, 28, 65'; // Crimson Highlight
     const terracottaColor = '230, 132, 87'; // Terracotta Accent
 
     // Grid centering offsets
